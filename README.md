@@ -63,7 +63,7 @@ Masaüstünde duran, yarı saydam, sürüklenebilir küçük bir panel:
 - [ ] **Adım 9** – Windows Dynamic Lighting arka ucu
 - [ ] **Adım 10** – Profiller (kaydet/yükle), sistem tepsisi, Windows ile başlat
 - [ ] **Adım 11** – Marka SDK'ları (Razer, Corsair, Logitech)
-- [ ] **Adım 12** – Paketleme (tek .exe / installer) ve sürüm
+- [~] **Adım 12** – Paketleme (tek .exe / installer) ve sürüm
 
 ## Gereksinimler (kullanım için)
 

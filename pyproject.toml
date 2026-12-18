@@ -19,6 +19,9 @@ dev = [
     "pytest-qt>=4.4",
     "ruff>=0.8",
 ]
+build = [
+    "pyinstaller>=6.10",
+]
 
 [project.gui-scripts]
 justled = "justled.app:main"
