@@ -2,7 +2,9 @@
 
 Bilgisayardaki tüm RGB/LED cihazlarını (anakart, RAM, ekran kartı, fan, klavye, fare, LED şerit…) **tek bir uygulamadan** kontrol etmek için açık kaynak bir masaüstü uygulaması.
 
-> Durum: Geliştiriliyor (Adım 3 tamam)
+> Durum: Geliştiriliyor (Adım 1-7 tamam, widget yolda)
+
+![Cihazlar](docs/img/devices.png)
 
 ## Nasıl çalışacak?
 
@@ -49,8 +51,8 @@ Masaüstünde duran, yarı saydam, sürüklenebilir küçük bir panel:
 - [x] **Adım 1** – Proje iskeleti (paket yapısı, bağımlılıklar, lint/test, koyu tema ve ana pencere kabuğu)
 - [x] **Adım 2** – Ortak cihaz modeli + `Backend` arayüzü (renk, LED, **pil seviyesi**)
 - [x] **Adım 3** – OpenRGB arka ucu: cihazları listele, tek renk ayarla (komut satırı)
-- [ ] **Adım 4** – GUI: cihaz kartları + renk seçici
-- [ ] **Adım 5** – Senkron mod: tüm cihazlara aynı renk / efekt
+- [x] **Adım 4** – GUI: cihaz kartları + renk seçici
+- [x] **Adım 5** – Senkron mod: tüm cihazlara aynı renk / efekt
 - [x] **Adım 6** – Efekt motoru (sabit, nefes, gökkuşağı, dalga…)
 - [x] **Adım 7** – Pil arka ucu: kablosuz cihazların şarj seviyesi (Windows Bluetooth, sonra marka protokolleri)
 - [ ] **Adım 8** – **Masaüstü widget'ı**: bağlı cihazların şarjı, LED durumu ve renkleri
@@ -71,7 +73,8 @@ Masaüstünde duran, yarı saydam, sürüklenebilir küçük bir panel:
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
 
-.\.venv\Scripts\python.exe -m justled   # uygulamayı çalıştır
+.\.venv\Scripts\python.exe -m justled          # uygulamayı çalıştır
+.\.venv\Scripts\python.exe -m justled --demo   # donanımsız demo
 .\.venv\Scripts\python.exe -m pytest    # testler
 .\.venv\Scripts\ruff.exe check .        # lint
 .\.venv\Scripts\python.exe -m justled.cli list           # OpenRGB cihazlarını listele

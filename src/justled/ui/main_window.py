@@ -16,32 +16,32 @@ from PySide6.QtWidgets import (
 )
 
 from justled import APP_NAME, __version__
+from justled.ui.device_service import DeviceService
+from justled.ui.pages import DevicesPage
 from justled.ui.theme import COLORS
 
-# (sayfa başlığı, alt başlık, boş durum mesajı)
-PAGES = [
-    (
-        "Cihazlar",
-        "Bağlı tüm RGB cihazları",
-        "Henüz cihaz bulunamadı. OpenRGB bağlantısı Adım 3'te gelecek.",
-    ),
-    ("Efektler", "Tüm cihazlarda senkron efektler", "Efekt motoru Adım 6'da gelecek."),
-    ("Widget", "Masaüstü şarj ve LED paneli", "Masaüstü widget'ı Adım 8'de gelecek."),
-    ("Ayarlar", "Bağlantılar ve tercihler", "Ayarlar yakında."),
-]
+# Henüz yazılmamış sayfalar: (başlık, alt başlık, boş durum mesajı)
+PLACEHOLDER_PAGES = {
+    "Efektler": ("Tüm cihazlarda senkron efektler", "Efekt motoru Adım 6'da gelecek."),
+    "Widget": ("Masaüstü şarj ve LED paneli", "Masaüstü widget'ı Adım 8'de gelecek."),
+    "Ayarlar": ("Bağlantılar ve tercihler", "Ayarlar yakında."),
+}
+
+# Menüdeki sayfa sırası
+PAGES = ["Cihazlar", "Efektler", "Widget", "Ayarlar"]
 
 
 class Page(QWidget):
+    """Başlık + boş durum kartından oluşan yer tutucu sayfa."""
+
     def __init__(self, title: str, subtitle: str, empty_text: str) -> None:
         super().__init__()
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(36, 32, 36, 32)
+        layout.setContentsMargins(32, 28, 32, 28)
         layout.setSpacing(4)
 
-        title_label = QLabel(title, objectName="PageTitle")
-        subtitle_label = QLabel(subtitle, objectName="PageSubtitle")
-        layout.addWidget(title_label)
-        layout.addWidget(subtitle_label)
+        layout.addWidget(QLabel(title, objectName="PageTitle"))
+        layout.addWidget(QLabel(subtitle, objectName="PageSubtitle"))
         layout.addSpacing(24)
 
         card = QFrame(objectName="Card")
@@ -55,12 +55,20 @@ class Page(QWidget):
         layout.addStretch(1)
 
 
+def placeholder(title: str) -> Page:
+    subtitle, empty_text = PLACEHOLDER_PAGES[title]
+    return Page(title, subtitle, empty_text)
+
+
 class MainWindow(QMainWindow):
-    def __init__(self) -> None:
+    """Sol menülü ana pencere; sayfalar add_page ile eklenir."""
+
+    def __init__(self, service: DeviceService) -> None:
         super().__init__()
+        self.service = service
         self.setWindowTitle(APP_NAME)
-        self.resize(1100, 700)
-        self.setMinimumSize(820, 520)
+        self.resize(1280, 780)
+        self.setMinimumSize(980, 600)
 
         root = QWidget()
         root_layout = QHBoxLayout(root)
@@ -68,14 +76,32 @@ class MainWindow(QMainWindow):
         root_layout.setSpacing(0)
 
         self.pages = QStackedWidget()
-        sidebar = self._build_sidebar()
-
-        for title, subtitle, empty_text in PAGES:
-            self.pages.addWidget(Page(title, subtitle, empty_text))
-
-        root_layout.addWidget(sidebar)
+        self.nav_group = QButtonGroup(self)
+        self.nav_group.setExclusive(True)
+        self.nav_group.idClicked.connect(self.pages.setCurrentIndex)
+        root_layout.addWidget(self._build_sidebar())
         root_layout.addWidget(self.pages, 1)
         self.setCentralWidget(root)
+
+        self.devices_page = DevicesPage(service)
+        self.add_page("Cihazlar", self.devices_page)
+        self.add_page("Efektler", placeholder("Efektler"))
+        self.add_page("Widget", placeholder("Widget"))
+        self.add_page("Ayarlar", placeholder("Ayarlar"))
+        self.nav_group.button(0).setChecked(True)
+
+        service.errorsChanged.connect(self._update_status)
+        self._update_status(service.errors() if service.is_ready() else None)
+
+    def add_page(self, title: str, widget: QWidget) -> int:
+        """Menüye bir düğme ve yığına bir sayfa ekler; sayfa indeksini döndürür."""
+        index = self.pages.addWidget(widget)
+        button = QPushButton(title, objectName="NavButton")
+        button.setCheckable(True)
+        button.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.nav_group.addButton(button, index)
+        self._nav_layout.addWidget(button)
+        return index
 
     def _build_sidebar(self) -> QWidget:
         sidebar = QFrame(objectName="Sidebar")
@@ -88,18 +114,41 @@ class MainWindow(QMainWindow):
         layout.addWidget(
             QLabel(f"<span style='color:{accent}'>●</span> {APP_NAME}", objectName="Logo")
         )
-
-        self.nav_group = QButtonGroup(self)
-        self.nav_group.setExclusive(True)
-        for index, (title, _, _) in enumerate(PAGES):
-            button = QPushButton(title, objectName="NavButton")
-            button.setCheckable(True)
-            button.setCursor(Qt.CursorShape.PointingHandCursor)
-            self.nav_group.addButton(button, index)
-            layout.addWidget(button)
-        self.nav_group.button(0).setChecked(True)
-        self.nav_group.idClicked.connect(self.pages.setCurrentIndex)
-
+        self._nav_layout = QVBoxLayout()
+        self._nav_layout.setContentsMargins(0, 0, 0, 0)
+        self._nav_layout.setSpacing(0)
+        layout.addLayout(self._nav_layout)
         layout.addStretch(1)
+
+        self.status_label = QLabel(objectName="StatusLine")
+        self.status_label.setTextFormat(Qt.TextFormat.RichText)
+        self.status_label.setWordWrap(True)
+        self.status_label.setStyleSheet(
+            f"color: {COLORS['text_muted']}; background: transparent; padding: 0 20px;"
+        )
+        layout.addWidget(self.status_label)
         layout.addWidget(QLabel(f"v{__version__}", objectName="Version"))
         return sidebar
+
+    def _update_status(self, errors: dict[str, str] | None) -> None:
+        """Kenar çubuğundaki bağlantı durumunu günceller."""
+        names = [b.name for b in self.service.manager.backends]
+        if errors is None:
+            color, text = COLORS["warning"], "Bağlanıyor…"
+        elif "openrgb" in names:
+            ok = "openrgb" not in errors
+            color = COLORS["success"] if ok else COLORS["danger"]
+            text = "OpenRGB bağlı" if ok else "OpenRGB bağlı değil"
+            if not ok:
+                self.status_label.setToolTip(errors["openrgb"])
+            else:
+                self.status_label.setToolTip("")
+        elif "mock" in names:
+            color, text = COLORS["accent"], "Demo modu"
+        else:
+            color, text = COLORS["text_muted"], "Arka uç yok"
+        self.status_label.setText(f"<span style='color:{color}'>●</span>&nbsp; {text}")
+
+    @property
+    def status_text(self) -> str:
+        return self.status_label.text()
