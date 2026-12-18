@@ -1,3 +1,5 @@
+from PySide6.QtWidgets import QApplication
+
 import justled
 from justled.app import build_manager, parse_args
 from justled.backends import MockBackend
@@ -64,3 +66,32 @@ def test_pages_wired_and_shutdown(qtbot):
     window.shutdown()
     assert not window.effects_page.is_running
     service.stop()
+
+
+def test_openrgb_autostart_skipped(qtbot, monkeypatch):
+    from justled.app import start_openrgb_runtime
+
+    monkeypatch.delenv("JUSTLED_DEMO", raising=False)
+    _window, service = make_window(qtbot)
+    app = QApplication.instance()
+    assert parse_args(["--no-openrgb-autostart"]).no_openrgb_autostart
+    for argv in (["--demo"], ["--no-openrgb-autostart"], ["--openrgb-host", "10.0.0.2"]):
+        assert start_openrgb_runtime(parse_args(argv), service, app) is None
+
+
+def test_openrgb_autostart_reconnects(qtbot, monkeypatch):
+    from justled import app as app_module
+    from justled.openrgb_runtime import RuntimeState, RuntimeStatus
+
+    monkeypatch.delenv("JUSTLED_DEMO", raising=False)
+    monkeypatch.setattr(
+        app_module.OpenRGBRuntime,
+        "ensure_running",
+        lambda self, wait_s=10: RuntimeStatus(RuntimeState.STARTED, "ok"),
+    )
+    _window, service = make_window(qtbot)
+    calls = []
+    monkeypatch.setattr(service, "reconnect", lambda: calls.append(1))
+    runtime = app_module.start_openrgb_runtime(parse_args([]), service, QApplication.instance())
+    assert runtime is not None
+    qtbot.waitUntil(lambda: bool(calls), timeout=2000)

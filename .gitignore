@@ -27,3 +27,6 @@ profiles.local.json
 # Yerel araç çıktıları
 graphify-out/
 .claude/settings.local.json
+
+# Gömülü OpenRGB / PawnIO ikilileri (scripts/fetch_openrgb.py indirir)
+vendor/
