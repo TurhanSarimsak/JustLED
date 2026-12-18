@@ -23,3 +23,7 @@ desktop.ini
 # Uygulama
 *.log
 profiles.local.json
+
+# Yerel araç çıktıları
+graphify-out/
+.claude/settings.local.json
