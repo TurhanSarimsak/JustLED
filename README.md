@@ -52,7 +52,7 @@ Masaüstünde duran, yarı saydam, sürüklenebilir küçük bir panel:
 - [ ] **Adım 4** – GUI: cihaz kartları + renk seçici
 - [ ] **Adım 5** – Senkron mod: tüm cihazlara aynı renk / efekt
 - [ ] **Adım 6** – Efekt motoru (sabit, nefes, gökkuşağı, dalga…)
-- [ ] **Adım 7** – Pil arka ucu: kablosuz cihazların şarj seviyesi (Windows Bluetooth, sonra marka protokolleri)
+- [x] **Adım 7** – Pil arka ucu: kablosuz cihazların şarj seviyesi (Windows Bluetooth, sonra marka protokolleri)
 - [ ] **Adım 8** – **Masaüstü widget'ı**: bağlı cihazların şarjı, LED durumu ve renkleri
 - [ ] **Adım 9** – Windows Dynamic Lighting arka ucu
 - [ ] **Adım 10** – Profiller (kaydet/yükle), sistem tepsisi, Windows ile başlat
