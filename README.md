@@ -51,7 +51,7 @@ Masaüstünde duran, yarı saydam, sürüklenebilir küçük bir panel:
 - [x] **Adım 3** – OpenRGB arka ucu: cihazları listele, tek renk ayarla (komut satırı)
 - [ ] **Adım 4** – GUI: cihaz kartları + renk seçici
 - [ ] **Adım 5** – Senkron mod: tüm cihazlara aynı renk / efekt
-- [ ] **Adım 6** – Efekt motoru (sabit, nefes, gökkuşağı, dalga…)
+- [x] **Adım 6** – Efekt motoru (sabit, nefes, gökkuşağı, dalga…)
 - [x] **Adım 7** – Pil arka ucu: kablosuz cihazların şarj seviyesi (Windows Bluetooth, sonra marka protokolleri)
 - [ ] **Adım 8** – **Masaüstü widget'ı**: bağlı cihazların şarjı, LED durumu ve renkleri
 - [ ] **Adım 9** – Windows Dynamic Lighting arka ucu
