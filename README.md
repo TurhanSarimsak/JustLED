@@ -2,7 +2,7 @@
 
 Bilgisayardaki tüm RGB/LED cihazlarını (anakart, RAM, ekran kartı, fan, klavye, fare, LED şerit…) **tek bir uygulamadan** kontrol etmek için açık kaynak bir masaüstü uygulaması.
 
-> Durum: Planlama aşaması
+> Durum: Geliştiriliyor (Adım 1 tamam)
 
 ## Nasıl çalışacak?
 
@@ -46,7 +46,7 @@ Masaüstünde duran, yarı saydam, sürüklenebilir küçük bir panel:
 
 ## Yol haritası
 
-- [ ] **Adım 1** – Proje iskeleti (paket yapısı, bağımlılıklar, lint/test, koyu tema ve ana pencere kabuğu)
+- [x] **Adım 1** – Proje iskeleti (paket yapısı, bağımlılıklar, lint/test, koyu tema ve ana pencere kabuğu)
 - [ ] **Adım 2** – Ortak cihaz modeli + `Backend` arayüzü (renk, LED, **pil seviyesi**)
 - [ ] **Adım 3** – OpenRGB arka ucu: cihazları listele, tek renk ayarla (komut satırı)
 - [ ] **Adım 4** – GUI: cihaz kartları + renk seçici
@@ -64,6 +64,17 @@ Masaüstünde duran, yarı saydam, sürüklenebilir küçük bir panel:
 1. [OpenRGB](https://openrgb.org) kurulu olmalı ve **SDK Server** açık olmalı (`OpenRGB.exe --server`).
 2. Aynı cihazı kontrol eden üretici yazılımları (Armoury Crate, iCUE, Mystic Light…) kapatılmalı;
    aksi halde cihaz üzerinde çakışma olur.
+
+## Geliştirme
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+
+.\.venv\Scripts\python.exe -m justled   # uygulamayı çalıştır
+.\.venv\Scripts\python.exe -m pytest    # testler
+.\.venv\Scripts\ruff.exe check .        # lint
+```
 
 ## Lisans
 
