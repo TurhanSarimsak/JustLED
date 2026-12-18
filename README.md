@@ -2,9 +2,13 @@
 
 Bilgisayardaki tüm RGB/LED cihazlarını (anakart, RAM, ekran kartı, fan, klavye, fare, LED şerit…) **tek bir uygulamadan** kontrol etmek için açık kaynak bir masaüstü uygulaması.
 
-> Durum: Geliştiriliyor (Adım 1-7 tamam, widget yolda)
+> Durum: Geliştiriliyor (Adım 1-8 tamam)
 
 ![Cihazlar](docs/img/devices.png)
+
+| Efektler | Masaüstü widget'ı |
+|---|---|
+| ![Efektler](docs/img/effects.png) | ![Widget](docs/img/widget.png) |
 
 ## Nasıl çalışacak?
 
@@ -55,7 +59,7 @@ Masaüstünde duran, yarı saydam, sürüklenebilir küçük bir panel:
 - [x] **Adım 5** – Senkron mod: tüm cihazlara aynı renk / efekt
 - [x] **Adım 6** – Efekt motoru (sabit, nefes, gökkuşağı, dalga…)
 - [x] **Adım 7** – Pil arka ucu: kablosuz cihazların şarj seviyesi (Windows Bluetooth, sonra marka protokolleri)
-- [ ] **Adım 8** – **Masaüstü widget'ı**: bağlı cihazların şarjı, LED durumu ve renkleri
+- [x] **Adım 8** – **Masaüstü widget'ı**: bağlı cihazların şarjı, LED durumu ve renkleri
 - [ ] **Adım 9** – Windows Dynamic Lighting arka ucu
 - [ ] **Adım 10** – Profiller (kaydet/yükle), sistem tepsisi, Windows ile başlat
 - [ ] **Adım 11** – Marka SDK'ları (Razer, Corsair, Logitech)

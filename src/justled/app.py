@@ -56,6 +56,7 @@ def main(argv: list[str] | None = None) -> int:
     app = create_app(argv)
     service = DeviceService(build_manager(args))
     window = MainWindow(service)
+    app.aboutToQuit.connect(window.shutdown)
     app.aboutToQuit.connect(service.stop)
     service.start()
     window.show()

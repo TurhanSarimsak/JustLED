@@ -51,3 +51,16 @@ def test_parse_args_and_manager(monkeypatch):
     assert [b.name for b in build_manager(parse_args(["--demo"])).backends] == ["mock"]
     monkeypatch.setenv("JUSTLED_DEMO", "1")
     assert parse_args([]).demo
+
+
+def test_pages_wired_and_shutdown(qtbot):
+    from justled.ui.pages import EffectsPage, WidgetPage
+
+    window, service = make_window(qtbot)
+    service.start()
+    assert isinstance(window.pages.widget(1), EffectsPage)
+    assert isinstance(window.pages.widget(2), WidgetPage)
+    window.effects_page.start()
+    window.shutdown()
+    assert not window.effects_page.is_running
+    service.stop()

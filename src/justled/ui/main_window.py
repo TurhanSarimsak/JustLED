@@ -17,13 +17,11 @@ from PySide6.QtWidgets import (
 
 from justled import APP_NAME, __version__
 from justled.ui.device_service import DeviceService
-from justled.ui.pages import DevicesPage
+from justled.ui.pages import DevicesPage, EffectsPage, WidgetPage
 from justled.ui.theme import COLORS
 
 # Henüz yazılmamış sayfalar: (başlık, alt başlık, boş durum mesajı)
 PLACEHOLDER_PAGES = {
-    "Efektler": ("Tüm cihazlarda senkron efektler", "Efekt motoru Adım 6'da gelecek."),
-    "Widget": ("Masaüstü şarj ve LED paneli", "Masaüstü widget'ı Adım 8'de gelecek."),
     "Ayarlar": ("Bağlantılar ve tercihler", "Ayarlar yakında."),
 }
 
@@ -85,13 +83,22 @@ class MainWindow(QMainWindow):
 
         self.devices_page = DevicesPage(service)
         self.add_page("Cihazlar", self.devices_page)
-        self.add_page("Efektler", placeholder("Efektler"))
-        self.add_page("Widget", placeholder("Widget"))
+        self.effects_page = EffectsPage(service)
+        self.add_page("Efektler", self.effects_page)
+        self.widget_page = WidgetPage(service)
+        self.add_page("Widget", self.widget_page)
         self.add_page("Ayarlar", placeholder("Ayarlar"))
         self.nav_group.button(0).setChecked(True)
 
         service.errorsChanged.connect(self._update_status)
         self._update_status(service.errors() if service.is_ready() else None)
+
+    def shutdown(self) -> None:
+        """Kapanışta efekti durdurur ve masaüstü widget'ını gizler."""
+        self.effects_page.stop()
+        widget = self.widget_page.desktop_widget
+        if widget is not None:
+            widget.hide()
 
     def add_page(self, title: str, widget: QWidget) -> int:
         """Menüye bir düğme ve yığına bir sayfa ekler; sayfa indeksini döndürür."""
