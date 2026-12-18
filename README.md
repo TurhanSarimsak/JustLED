@@ -2,7 +2,7 @@
 
 Bilgisayardaki tüm RGB/LED cihazlarını (anakart, RAM, ekran kartı, fan, klavye, fare, LED şerit…) **tek bir uygulamadan** kontrol etmek için açık kaynak bir masaüstü uygulaması.
 
-> Durum: Geliştiriliyor (Adım 1 tamam)
+> Durum: Geliştiriliyor (Adım 2 tamam)
 
 ## Nasıl çalışacak?
 
@@ -47,7 +47,7 @@ Masaüstünde duran, yarı saydam, sürüklenebilir küçük bir panel:
 ## Yol haritası
 
 - [x] **Adım 1** – Proje iskeleti (paket yapısı, bağımlılıklar, lint/test, koyu tema ve ana pencere kabuğu)
-- [ ] **Adım 2** – Ortak cihaz modeli + `Backend` arayüzü (renk, LED, **pil seviyesi**)
+- [x] **Adım 2** – Ortak cihaz modeli + `Backend` arayüzü (renk, LED, **pil seviyesi**)
 - [ ] **Adım 3** – OpenRGB arka ucu: cihazları listele, tek renk ayarla (komut satırı)
 - [ ] **Adım 4** – GUI: cihaz kartları + renk seçici
 - [ ] **Adım 5** – Senkron mod: tüm cihazlara aynı renk / efekt
