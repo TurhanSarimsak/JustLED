@@ -27,6 +27,15 @@ cihazlara **arka uçlar (backend)** üzerinden ulaşır ve hepsini tek bir ortak
 | **OpenRGB SDK** (TCP, port 6742) | Yüzlerce cihaz: ASUS Aura, MSI Mystic Light, Gigabyte RGB Fusion, RAM, GPU, birçok klavye/fare | Ana arka uç. OpenRGB arka planda sunucu modunda çalışır. |
 | **Windows Dynamic Lighting** (LampArray API) | Windows 11 uyumlu HID cihazlar | İşletim sisteminin yerleşik standardı. |
 | **Razer Chroma / Corsair iCUE / Logitech** SDK'ları | İlgili markanın cihazları | İsteğe bağlı, sonraki aşamalarda. |
+| **Windows Bluetooth pil bilgisi** | Bluetooth kulaklık, fare, klavye, kumanda | Widget'taki şarj göstergesi için. 2.4 GHz alıcılı cihazlar marka protokolleriyle eklenecek. |
+
+## Masaüstü widget'ı
+
+Masaüstünde duran, yarı saydam, sürüklenebilir küçük bir panel:
+
+- Bağlı kablosuz cihazların **şarj yüzdesi** (şarj oluyor / düşük pil uyarısı)
+- Her cihazın **anlık LED rengi** ve açık/kapalı durumu
+- Tek tıkla hızlı renk / profil değiştirme
 
 ## Teknoloji
 
@@ -37,16 +46,18 @@ cihazlara **arka uçlar (backend)** üzerinden ulaşır ve hepsini tek bir ortak
 
 ## Yol haritası
 
-- [ ] **Adım 1** – Proje iskeleti (paket yapısı, bağımlılıklar, lint/test)
-- [ ] **Adım 2** – Ortak cihaz modeli + `Backend` arayüzü
+- [ ] **Adım 1** – Proje iskeleti (paket yapısı, bağımlılıklar, lint/test, koyu tema ve ana pencere kabuğu)
+- [ ] **Adım 2** – Ortak cihaz modeli + `Backend` arayüzü (renk, LED, **pil seviyesi**)
 - [ ] **Adım 3** – OpenRGB arka ucu: cihazları listele, tek renk ayarla (komut satırı)
-- [ ] **Adım 4** – Basit GUI: cihaz listesi + renk seçici
+- [ ] **Adım 4** – GUI: cihaz kartları + renk seçici
 - [ ] **Adım 5** – Senkron mod: tüm cihazlara aynı renk / efekt
 - [ ] **Adım 6** – Efekt motoru (sabit, nefes, gökkuşağı, dalga…)
-- [ ] **Adım 7** – Windows Dynamic Lighting arka ucu
-- [ ] **Adım 8** – Profiller (kaydet/yükle), sistem tepsisi, Windows ile başlat
-- [ ] **Adım 9** – Marka SDK'ları (Razer, Corsair, Logitech)
-- [ ] **Adım 10** – Paketleme (tek .exe / installer) ve sürüm
+- [ ] **Adım 7** – Pil arka ucu: kablosuz cihazların şarj seviyesi (Windows Bluetooth, sonra marka protokolleri)
+- [ ] **Adım 8** – **Masaüstü widget'ı**: bağlı cihazların şarjı, LED durumu ve renkleri
+- [ ] **Adım 9** – Windows Dynamic Lighting arka ucu
+- [ ] **Adım 10** – Profiller (kaydet/yükle), sistem tepsisi, Windows ile başlat
+- [ ] **Adım 11** – Marka SDK'ları (Razer, Corsair, Logitech)
+- [ ] **Adım 12** – Paketleme (tek .exe / installer) ve sürüm
 
 ## Gereksinimler (kullanım için)
 
